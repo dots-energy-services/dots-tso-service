@@ -1,7 +1,5 @@
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 from pyomo.environ import *
 import pyomo.environ as pyo
 from pathlib import Path
@@ -124,31 +122,6 @@ class TSO:
         pyo.SolverFactory('gurobi_direct', manage_env=False).solve(m_disp) 
         MOL,total_cost_step,total_cost_step_from_der = self.calculate_total_cost(m_disp,t)
         return m_disp, MOL, total_cost_step,total_cost_step_from_der
-
-    def draw_graph(self,MOL,flag='UP'):
-        if flag == 'UP':
-            fig, ax = plt.subplots(max(self.N)+1, 1, figsize=(8, 1.5*max(self.N)+1))
-            for n in self.N:
-                value1 = [MOL[t]['volume'][n] for t in self.T_range]
-                ax[n].bar(self.T_range+1, value1,label='DERs flexibility' )
-                ax[n].set_xlim(0, max(self.T_range)+2)
-                ax[n].plot(self.T_range+1, self.x_up_ls_MW, 'r--')
-                if n == self.N[-1]:
-                    ax[n].set_xlabel('PTU')
-                ax[n].set_ylabel(f'Unit {str(n+1)} (MWh)')
-        else:
-            fig, ax = plt.subplots(max(self.M)+1, 1, figsize=(8, 1.5*max(self.M)+1))
-            for n in self.M:
-                value1 = [MOL[t]['volume'][n+len(self.N)] for t in self.T_range]
-                ax[n].bar(self.T_range+1, value1,label='DERs flexibility')
-                ax[n].set_xlim(0, max(self.T_range)+2)
-                ax[n].plot(self.T_range+1, self.x_dn_ls_MW, 'r--')
-                if n == self.M[-1]:
-                    ax[n].set_xlabel('PTU')
-                ax[n].set_ylabel(f'Unit {str(n+1)} (MWh)')
-
-        fig.tight_layout()
-        plt.show()
 
     def dispatch(self,t,available_up,available_down):
         self.x_up_ls_MW = available_up
