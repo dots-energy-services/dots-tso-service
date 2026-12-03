@@ -5,8 +5,8 @@ from dots_infrastructure.DataClasses import EsdlId, TimeStepInformation
 from dots_infrastructure.CalculationServiceHelperFunctions import get_single_param_with_name, get_vector_param_with_name
 from dots_infrastructure.Logger import LOGGER
 from esdl import EnergySystem
-from src.Tsocalculationservice.tsocalculationservice_base import TsocalculationserviceBase
-from src.model.TSO import TSO
+from Tsocalculationservice.tsocalculationservice_base import TsocalculationserviceBase
+from model.TSO import TSO
 import pickle
 import pyomo.environ as pyo
 import time, psutil

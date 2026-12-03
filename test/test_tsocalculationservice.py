@@ -4,7 +4,7 @@ from dots_infrastructure.DataClasses import SimulatorConfiguration
 from esdl.esdl_handler import EnergySystemHandler
 import helics as h
 from dots_infrastructure import CalculationServiceHelperFunctions
-from src.Tsocalculationservice.tsocalculationservice import Tsocalculationservice  
+from Tsocalculationservice.tsocalculationservice import Tsocalculationservice  
 from dots_infrastructure.DataClasses import TimeStepInformation, SimulaitonDataPoint
 import numpy as np
 

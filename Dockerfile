@@ -6,7 +6,6 @@ WORKDIR /app
 COPY src/Tsocalculationservice src/Tsocalculationservice
 COPY pyproject.toml ./
 COPY README.md ./
-COPY requirements.txt ./
 RUN pip install -r requirements.txt
 RUN pip install ./
 
