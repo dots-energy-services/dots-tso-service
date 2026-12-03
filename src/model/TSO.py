@@ -1,10 +1,4 @@
-import oct2py
-import matpower
 import matplotlib.pyplot as plt
-
-print(f"oct2py version: {oct2py.__version__}")
-print(f"matpower version: {matpower.__version__}")
-
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
