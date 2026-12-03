@@ -1,0 +1,73 @@
+from datetime import datetime
+from esdl import esdl
+import helics as h
+from dots_infrastructure.DataClasses import EsdlId, TimeStepInformation
+from dots_infrastructure.CalculationServiceHelperFunctions import get_single_param_with_name, get_vector_param_with_name
+from dots_infrastructure.Logger import LOGGER
+from esdl import EnergySystem
+from src.Tsocalculationservice.tsocalculationservice_base import TsocalculationserviceBase
+from src.model.TSO import TSO
+import pickle
+import pyomo.environ as pyo
+import time, psutil
+from dots_infrastructure.Logger import LOGGER
+
+class Tsocalculationservice(TsocalculationserviceBase):
+
+    def init_calculation_service(self, energy_system: esdl.EnergySystem):
+        LOGGER.info("init calculation service")
+        for esdl_id in self.simulator_configuration.esdl_ids:
+            LOGGER.info(f"Example of iterating over esdl ids: {esdl_id}")
+
+        self.tso = TSO()
+        date = f'2023/05/01'
+        self.tso.init_data(date)
+
+    def afrr_economic_dispatch(self, param_dict : dict, 
+                               simulation_time : datetime, 
+                               time_step_number : TimeStepInformation, 
+                               esdl_id : EsdlId, 
+                               energy_system : EnergySystem):
+        tso = self.tso
+        t = time_step_number.current_time_step_number
+
+        # Get data from BSP
+        self.available_up = get_single_param_with_name(param_dict,"e_up")
+        self.available_down = get_single_param_with_name(param_dict,"e_dn")
+        self.available_up_mw = [x*4/1000 for x in self.available_up]
+        self.available_down_mw = [x*4/1000 for x in self.available_down]
+        # get data from DSO
+        self.new_volume = get_single_param_with_name(param_dict, "new_volume")
+        self.new_price = get_single_param_with_name(param_dict, "new_price")
+        self.new_node= get_single_param_with_name(param_dict, "new_node")
+        self.congestion_flag = get_single_param_with_name(param_dict, "congestion_flag")
+        result = tso.dispatch(t=t, available_up=self.available_up_mw, available_down=self.available_down_mw)
+        
+        return {
+            'x_up_ls_mw': self.available_up_mw,
+            'x_dn_ls_mw': self.available_down_mw,
+            'volume': result["volume"],
+            'price': result["price"],
+            'node': result["node"],
+            "reserve_up": result["reserve_up"],
+            "reserve_down": result["reserve_down"],
+            "total_dispatch_cost": result["total_cost"],
+            }
+    
+if __name__ == "__main__":
+    start_time = time.time()
+    start_memory = psutil.virtual_memory().used
+    start_cpu = psutil.cpu_percent(interval=1)
+
+    helics_simulation_executor = Tsocalculationservice()
+    helics_simulation_executor.start_simulation()
+    helics_simulation_executor.stop_simulation()
+
+    end_time = time.time()
+    end_memory = psutil.virtual_memory().used
+    end_cpu = psutil.cpu_percent(interval=1)
+
+    # print('==> Total simulation time in MUSCLE 3: ', end_time-start_time)
+    LOGGER.info(f"Runtime in DOTS-HELICS (TSO): {end_time - start_time:.4f} seconds")
+    LOGGER.info(f"Memory usage: {(end_memory - start_memory) / (1024 ** 2):.2f} MB")
+    LOGGER.info(f"CPU usage during run: {end_cpu:.2f}%")

@@ -1,62 +1,107 @@
 {
-    "name": "test",
-    "esdl_type" : "EConnection",
-    "description" : "this is a test description",
-    "relevant_links" : [
+    "name": "TSOCalculationService",
+    "esdl_type": "EnergySystem",
+    "description": "TSO economic dispatch for aFRR activation",
+    "calculations": [
         {
-            "name" : "test link",
-            "url" : "https://example.com/test",
-            "description" : "this is a test link"
-        },
-        {
-            "name" : "another test link",
-            "url" : "https://example.com/anothertest",
-            "description" : "this is another link"
-        }
-    ],
-    "calculations" : [
-        {
-            "name": "test calculation",
-            "description" : "test",
-            "time_period_in_seconds" : 900,
-            "offset_in_seconds" : 0,
-            "inputs" : [
+            "name": "afrr economic dispatch",
+            "description": "Select BSP flexibility bids for aFRR activation",
+            "time_period_in_seconds": 900,
+            "offset_in_seconds": 0,
+
+            "inputs": [
                 {
-                    "name" : "input1",
-                    "esdl_type" : "PVInstallation",
-                    "data_type" : "DOUBLE",
-                    "description" : "input 1 description",
-                    "unit" : "K"
-                }
-            ],
-            "outputs" : [
-                {
-                    "name" : "output1",
-                    "data_type" : "DOUBLE",
-                    "description" : "output 1 description",
-                    "unit" : "W"
+                    "name": "e_up", 
+                    "esdl_type": "EConnection",
+                    "data_type": "VECTOR",
+                    "description": "Available upward flexibility from BSPs",
+                    "unit": "kWh"
                 },
                 {
-                    "name" : "output2",
-                    "data_type" : "DOUBLE",
-                    "description" : "output 2 description",
-                    "unit" : "W"
-                }
-            ]
-        },
-        {
-            "name": "test calculation 2",
-            "description" : "test",
-            "time_period_in_seconds" : 900,
-            "offset_in_seconds" : 100,
-            "inputs" : [
-            ],
-            "outputs" : [
+                    "name": "e_dn",
+                    "esdl_type": "EConnection",
+                    "data_type": "VECTOR",
+                    "description": "Available downward flexibility from BSPs",
+                    "unit": "kWh"
+                },
                 {
-                    "name" : "output3",
-                    "data_type" : "DOUBLE",
-                    "description" : "output 3 description",
-                    "unit" : "W"
+                    "name": "congestion_flag", 
+                    "esdl_type": "EConnection",
+                    "data_type": "BOOLEAN",
+                    "description": "Flag to show wheather the amount from MOL cause congestion or not",
+                    "unit": "MW"
+                },
+                {
+                    "name": "new_volume",
+                    "esdl_type": "EConnection",
+                    "data_type": "DOUBLE",
+                    "description": "New volume from DSO",
+                    "unit": ""
+                },
+                {
+                    "name": "new_price", 
+                    "esdl_type": "EConnection",
+                    "data_type": "DOUBLE",
+                    "description": "New price from DSO",
+                    "unit": "EUR/MWh"
+                },
+                {
+                    "name": "new_node",
+                    "esdl_type": "EConnection",
+                    "data_type": "DOUBLE",
+                    "description": "New node from DSO",
+                    "unit": ""
+                }
+            ],
+
+            "outputs": [
+                {
+                    "name" : "x_up_ls_mw",
+                    "data_type" : "VECTOR",
+                    "description" : "Upward flexibility limit (available upward flexibility from BSP)",
+                    "unit" : "MW"
+                },
+                {
+                    "name" : "x_dn_ls_mw",
+                    "data_type" : "VECTOR",
+                    "description" : "Downward flexibility limit (available downward flexibility from BSP)",
+                    "unit" : "MW"
+                },
+                {
+                    "name": "volume", 
+                    "data_type": "VECTOR",
+                    "description": "Sent volume of the selected bids to DSO",
+                    "unit": "MWh"
+                },
+                {
+                    "name": "price", 
+                    "data_type": "VECTOR",
+                    "description": "Sent price of the selected bids to DSO",
+                    "unit": "EUR/MWh"
+                },
+                {
+                    "name": "node", 
+                    "data_type": "VECTOR",
+                    "description": "Sent node of the selected bids to DSO",
+                    "unit": ""
+                },
+                {
+                    "name": "reserve_up",
+                    "data_type": "DOUBLE",
+                    "description": "Remaining upward balancing requirement",
+                    "unit": "MWh"
+                },
+                {
+                    "name": "reserve_down",
+                    "data_type": "DOUBLE",
+                    "description": "Remaining downward balancing requirement",
+                    "unit": "MWh"
+                },
+                {
+                    "name": "total_dispatch_cost",
+                    "data_type": "DOUBLE",
+                    "description": "Total balancing dispatch cost",
+                    "unit": "EUR"
                 }
             ]
         }
