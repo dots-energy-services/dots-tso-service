@@ -13,4 +13,4 @@ RUN pip install -r requirements.txt
 RUN pip install ./
 
 # ENTRYPOINT python3 src/Tsocalculationservice/tsocalculationservice.py
-ENTRYPOINT ["python3", "src/Bspcalculationservice/bspcalculationservice.py"]
+ENTRYPOINT ["python3", "src/Tsocalculationservice/tsocalculationservice.py"]
