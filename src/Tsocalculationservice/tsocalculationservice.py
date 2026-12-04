@@ -42,7 +42,7 @@ class Tsocalculationservice(TsocalculationserviceBase):
         self.new_node= get_single_param_with_name(param_dict, "new_node")
         self.congestion_flag = get_single_param_with_name(param_dict, "congestion_flag")
         result = tso.dispatch(t=t, available_up=self.available_up_mw, available_down=self.available_down_mw)
-        
+        print('--------TSO afrr_economic_dispatch: ',t, result)
         return {
             'x_up_ls_mw': self.available_up_mw,
             'x_dn_ls_mw': self.available_down_mw,
