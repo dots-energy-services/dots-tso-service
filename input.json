@@ -12,42 +12,42 @@
             "inputs": [
                 {
                     "name": "e_up", 
-                    "esdl_type": "EConnection",
+                    "esdl_type": "ElectricityCommodity",
                     "data_type": "VECTOR",
                     "description": "Available upward flexibility from BSPs",
                     "unit": "kWh"
                 },
                 {
                     "name": "e_dn",
-                    "esdl_type": "EConnection",
+                    "esdl_type": "ElectricityCommodity",
                     "data_type": "VECTOR",
                     "description": "Available downward flexibility from BSPs",
                     "unit": "kWh"
                 },
                 {
                     "name": "congestion_flag", 
-                    "esdl_type": "EConnection",
+                    "esdl_type": "ElectricityNetwork",
                     "data_type": "BOOLEAN",
                     "description": "Flag to show wheather the amount from MOL cause congestion or not",
                     "unit": "MW"
                 },
                 {
                     "name": "new_volume",
-                    "esdl_type": "EConnection",
+                    "esdl_type": "ElectricityNetwork",
                     "data_type": "DOUBLE",
                     "description": "New volume from DSO",
                     "unit": ""
                 },
                 {
                     "name": "new_price", 
-                    "esdl_type": "EConnection",
+                    "esdl_type": "ElectricityNetwork",
                     "data_type": "DOUBLE",
                     "description": "New price from DSO",
                     "unit": "EUR/MWh"
                 },
                 {
                     "name": "new_node",
-                    "esdl_type": "EConnection",
+                    "esdl_type": "ElectricityNetwork",
                     "data_type": "DOUBLE",
                     "description": "New node from DSO",
                     "unit": ""

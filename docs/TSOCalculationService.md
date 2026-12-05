@@ -12,12 +12,12 @@ Select BSP flexibility bids for aFRR activation
 #### Input parameters
 |Name            |esdl_type            |data_type            |unit            |description            |
 |----------------|---------------------|---------------------|----------------|-----------------------|
-|e_up|EConnection|VECTOR|kWh|Available upward flexibility from BSPs|
-|e_dn|EConnection|VECTOR|kWh|Available downward flexibility from BSPs|
-|congestion_flag|EConnection|BOOLEAN|MW|Flag to show wheather the amount from MOL cause congestion or not|
-|new_volume|EConnection|DOUBLE||New volume from DSO|
-|new_price|EConnection|DOUBLE|EUR/MWh|New price from DSO|
-|new_node|EConnection|DOUBLE||New node from DSO|
+|e_up|ElectricityCommodity|VECTOR|kWh|Available upward flexibility from BSPs|
+|e_dn|ElectricityCommodity|VECTOR|kWh|Available downward flexibility from BSPs|
+|congestion_flag|ElectricityNetwork|BOOLEAN|MW|Flag to show wheather the amount from MOL cause congestion or not|
+|new_volume|ElectricityNetwork|DOUBLE||New volume from DSO|
+|new_price|ElectricityNetwork|DOUBLE|EUR/MWh|New price from DSO|
+|new_node|ElectricityNetwork|DOUBLE||New node from DSO|
 #### Output values
 |Name             |data_type             |unit             |description             |
 |-----------------|----------------------|-----------------|------------------------|
