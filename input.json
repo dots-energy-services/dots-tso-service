@@ -68,21 +68,9 @@
                     "unit" : "MW"
                 },
                 {
-                    "name": "volume", 
-                    "data_type": "VECTOR",
-                    "description": "Sent volume of the selected bids to DSO",
-                    "unit": "MWh"
-                },
-                {
-                    "name": "price", 
-                    "data_type": "VECTOR",
-                    "description": "Sent price of the selected bids to DSO",
-                    "unit": "EUR/MWh"
-                },
-                {
-                    "name": "node", 
-                    "data_type": "VECTOR",
-                    "description": "Sent node of the selected bids to DSO",
+                    "name": "mol", 
+                    "data_type": "STRING",
+                    "description": "Sent MOL to DSO",
                     "unit": ""
                 },
                 {

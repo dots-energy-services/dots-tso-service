@@ -23,9 +23,7 @@ Select BSP flexibility bids for aFRR activation
 |-----------------|----------------------|-----------------|------------------------|
 |x_up_ls_mw|VECTOR|MW|Upward flexibility limit (available upward flexibility from BSP)|
 |x_dn_ls_mw|VECTOR|MW|Downward flexibility limit (available downward flexibility from BSP)|
-|volume|VECTOR|MWh|Sent volume of the selected bids to DSO|
-|price|VECTOR|EUR/MWh|Sent price of the selected bids to DSO|
-|node|VECTOR||Sent node of the selected bids to DSO|
+|mol|STRING||Sent MOL to DSO|
 |reserve_up|DOUBLE|MWh|Remaining upward balancing requirement|
 |reserve_down|DOUBLE|MWh|Remaining downward balancing requirement|
 |total_dispatch_cost|DOUBLE|EUR|Total balancing dispatch cost|

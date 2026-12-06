@@ -12,6 +12,7 @@ import pyomo.environ as pyo
 import time, psutil
 from dots_infrastructure.Logger import LOGGER
 import numpy as np
+import json
 
 class Tsocalculationservice(TsocalculationserviceBase):
 
@@ -55,9 +56,9 @@ class Tsocalculationservice(TsocalculationserviceBase):
         return {
             'x_up_ls_mw': self.available_up_mw,
             'x_dn_ls_mw': self.available_down_mw,
-            'volume': result["volume"],
-            'price': result["price"],
-            'node': result["node"],
+            'mol': json.dumps({'volume':result["volume"],
+                    'price': result["price"],
+                    'node': result["node"]}),
             "reserve_up": result["reserve_up"],
             "reserve_down": result["reserve_down"],
             "total_dispatch_cost": result["total_cost"],
