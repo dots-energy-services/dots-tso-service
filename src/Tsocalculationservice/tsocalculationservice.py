@@ -11,11 +11,19 @@ import pickle
 import pyomo.environ as pyo
 import time, psutil
 from dots_infrastructure.Logger import LOGGER
+import numpy as np
 
 class Tsocalculationservice(TsocalculationserviceBase):
 
     def init_calculation_service(self, energy_system: esdl.EnergySystem):
         LOGGER.info("init calculation service")
+        self.param_dict = {'e_up': np.random.randint(0, 276, size=96), 
+                           'e_dn': np.random.randint(-276, 0, size=96), 
+                           'new_volume': 0.5, 
+                           'congestion_flag': False, 
+                           'new_price': 4.0, 
+                           'new_node': 131}
+                
         for esdl_id in self.simulator_configuration.esdl_ids:
             LOGGER.info(f"Example of iterating over esdl ids: {esdl_id}")
 
@@ -28,6 +36,7 @@ class Tsocalculationservice(TsocalculationserviceBase):
                                time_step_number : TimeStepInformation, 
                                esdl_id : EsdlId, 
                                energy_system : EnergySystem):
+        param_dict = self.param_dict
         tso = self.tso
         t = time_step_number.current_time_step_number
 
