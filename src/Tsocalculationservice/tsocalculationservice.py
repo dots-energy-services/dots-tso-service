@@ -22,9 +22,9 @@ class Tsocalculationservice(TsocalculationserviceBase):
         self.available_down = np.random.randint(-276, 0, size=96)
         
         self.congestion_flag = False
-        self.mol_update = {'volume': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 
+        self.mol_update = json.dumps({'volume': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 
                            'price': [25,30,20,40,35,5,10,15,-5,-10],
-                           'node': [12,42,145,146,147,18,15,179,41,183]}
+                           'node': [12,42,145,146,147,18,15,179,41,183]})
 
         for esdl_id in self.simulator_configuration.esdl_ids:
             LOGGER.info(f"Example of iterating over esdl ids: {esdl_id}")
@@ -62,6 +62,7 @@ class Tsocalculationservice(TsocalculationserviceBase):
         }
         
         print('--------TSO afrr_economic_dispatch: ',t, result)
+        print('--------MOL_update: ',t, self.mol_update)
         return {
             'x_up_ls_mw': self.available_up_mw,
             'x_dn_ls_mw': self.available_down_mw,
