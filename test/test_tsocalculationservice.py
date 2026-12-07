@@ -43,7 +43,7 @@ class Test(unittest.TestCase):
                                                   "test-id",None)
 
         print('--------MOL_step: ',result_step)
-        # print('--------result: ',result)
+
         # Implement 
         # self.assertDictEqual(result, result_step) 
         dict_result = {}

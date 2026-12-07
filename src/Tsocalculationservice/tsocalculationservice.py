@@ -52,13 +52,19 @@ class Tsocalculationservice(TsocalculationserviceBase):
         self.new_node= get_single_param_with_name(param_dict, "new_node")
         self.congestion_flag = get_single_param_with_name(param_dict, "congestion_flag")
         result = tso.dispatch(t=t, available_up=self.available_up_mw, available_down=self.available_down_mw)
+        mol_ = {'volume':result["volume"],
+               'price': result["price"],
+                'node': result["node"]}
+        mol = {
+            key: [x.item() if isinstance(x, np.generic) else x for x in values]
+            for key, values in mol_.items()
+        }
+        
         print('--------TSO afrr_economic_dispatch: ',t, result)
         return {
             'x_up_ls_mw': self.available_up_mw,
             'x_dn_ls_mw': self.available_down_mw,
-            'mol': json.dumps({'volume':result["volume"],
-                    'price': result["price"],
-                    'node': result["node"]}),
+            'mol': json.dumps(mol),
             "reserve_up": result["reserve_up"],
             "reserve_down": result["reserve_down"],
             "total_dispatch_cost": result["total_cost"],
