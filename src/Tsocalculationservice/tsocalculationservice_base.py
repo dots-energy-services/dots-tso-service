@@ -31,17 +31,9 @@ class TsocalculationserviceBase(HelicsSimulationExecutor):
                                     input_unit="MW", 
                                     input_type=h.HelicsDataType.BOOLEAN),
             SubscriptionDescription(esdl_type="ElectricityNetwork", 
-                                    input_name="new_volume", 
+                                    input_name="mol_update", 
                                     input_unit="", 
-                                    input_type=h.HelicsDataType.DOUBLE),
-            SubscriptionDescription(esdl_type="ElectricityNetwork", 
-                                    input_name="new_price", 
-                                    input_unit="EUR/MWh", 
-                                    input_type=h.HelicsDataType.DOUBLE),
-            SubscriptionDescription(esdl_type="ElectricityNetwork", 
-                                    input_name="new_node", 
-                                    input_unit="", 
-                                    input_type=h.HelicsDataType.DOUBLE),
+                                    input_type=h.HelicsDataType.STRING),
         ]
         afrr_economic_dispatch_outputs = [
         

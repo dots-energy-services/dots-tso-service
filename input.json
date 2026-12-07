@@ -32,24 +32,10 @@
                     "unit": "MW"
                 },
                 {
-                    "name": "new_volume",
+                    "name": "mol_update",
                     "esdl_type": "ElectricityNetwork",
-                    "data_type": "DOUBLE",
-                    "description": "New volume from DSO",
-                    "unit": ""
-                },
-                {
-                    "name": "new_price", 
-                    "esdl_type": "ElectricityNetwork",
-                    "data_type": "DOUBLE",
-                    "description": "New price from DSO",
-                    "unit": "EUR/MWh"
-                },
-                {
-                    "name": "new_node",
-                    "esdl_type": "ElectricityNetwork",
-                    "data_type": "DOUBLE",
-                    "description": "New node from DSO",
+                    "data_type": "STRING",
+                    "description": "New MOL from DSO",
                     "unit": ""
                 }
             ],
