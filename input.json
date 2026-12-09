@@ -29,7 +29,7 @@
                     "esdl_type": "ElectricityNetwork",
                     "data_type": "BOOLEAN",
                     "description": "Flag to show wheather the amount from MOL cause congestion or not",
-                    "unit": "MW"
+                    "unit": ""
                 },
                 {
                     "name": "mol_update",

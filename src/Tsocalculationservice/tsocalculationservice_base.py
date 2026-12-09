@@ -28,7 +28,7 @@ class TsocalculationserviceBase(HelicsSimulationExecutor):
                                     input_type=h.HelicsDataType.VECTOR),
             SubscriptionDescription(esdl_type="ElectricityNetwork", 
                                     input_name="congestion_flag", 
-                                    input_unit="MW", 
+                                    input_unit="", 
                                     input_type=h.HelicsDataType.BOOLEAN),
             SubscriptionDescription(esdl_type="ElectricityNetwork", 
                                     input_name="mol_update", 

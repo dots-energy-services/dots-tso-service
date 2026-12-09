@@ -14,7 +14,7 @@ Select BSP flexibility bids for aFRR activation
 |----------------|---------------------|---------------------|----------------|-----------------------|
 |e_up|ElectricityCommodity|VECTOR|kWh|Available upward flexibility from BSPs|
 |e_dn|ElectricityCommodity|VECTOR|kWh|Available downward flexibility from BSPs|
-|congestion_flag|ElectricityNetwork|BOOLEAN|MW|Flag to show wheather the amount from MOL cause congestion or not|
+|congestion_flag|ElectricityNetwork|BOOLEAN||Flag to show wheather the amount from MOL cause congestion or not|
 |mol_update|ElectricityNetwork|STRING||New MOL from DSO|
 #### Output values
 |Name             |data_type             |unit             |description             |

@@ -31,7 +31,7 @@ class Test(unittest.TestCase):
                                     'price': [25,30,20,40,35,5,10,15,-5,-10], 
                                     'node': [12,42,145,146,147,18,15,179,41,183]})
         flex_params = {'e_up': np.random.randint(0, 276, size=96), 'e_dn': np.random.randint(-276, 0, size=96), 'mol_update': mol_update, 'congestion_flag': False}
-
+        print('--------flex_params: ',flex_params)
         result_step = service.afrr_economic_dispatch(flex_params, 
                                                   datetime(2024,1,1),
                                                   TimeStepInformation(1,96), 
