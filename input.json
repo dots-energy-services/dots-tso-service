@@ -23,20 +23,6 @@
                     "data_type": "VECTOR",
                     "description": "Available downward flexibility from BSPs",
                     "unit": "kWh"
-                },
-                {
-                    "name": "congestion_flag", 
-                    "esdl_type": "ElectricityNetwork",
-                    "data_type": "BOOLEAN",
-                    "description": "Flag to show wheather the amount from MOL cause congestion or not",
-                    "unit": ""
-                },
-                {
-                    "name": "mol_update",
-                    "esdl_type": "ElectricityNetwork",
-                    "data_type": "STRING",
-                    "description": "New MOL from DSO",
-                    "unit": ""
                 }
             ],
 

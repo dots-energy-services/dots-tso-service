@@ -48,10 +48,10 @@ class Tsocalculationservice(TsocalculationserviceBase):
         self.available_up_mw = [x*4/1000 for x in self.available_up]
         self.available_down_mw = [x*4/1000 for x in self.available_down]
         # get data from DSO
-        self.mol_update = get_single_param_with_name(param_dict, "mol_update")
+        # self.mol_update = get_single_param_with_name(param_dict, "mol_update")
         # self.new_price = get_single_param_with_name(param_dict, "new_price")
         # self.new_node= get_single_param_with_name(param_dict, "new_node")
-        self.congestion_flag = get_single_param_with_name(param_dict, "congestion_flag")
+        # self.congestion_flag = get_single_param_with_name(param_dict, "congestion_flag")
         result = tso.dispatch(t=t, available_up=self.available_up_mw, available_down=self.available_down_mw)
         mol_ = {'volume':result["volume"],
                'price': result["price"],
@@ -62,7 +62,7 @@ class Tsocalculationservice(TsocalculationserviceBase):
         }
         
         print('--------TSO afrr_economic_dispatch: ',t, result)
-        print('--------MOL_update: ',t, self.mol_update)
+        # print('--------MOL_update: ',t, self.mol_update)
         return {
             'x_up_ls_mw': self.available_up_mw,
             'x_dn_ls_mw': self.available_down_mw,

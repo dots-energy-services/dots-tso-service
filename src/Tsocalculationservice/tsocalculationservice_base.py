@@ -26,14 +26,6 @@ class TsocalculationserviceBase(HelicsSimulationExecutor):
                                     input_name="e_dn", 
                                     input_unit="kWh", 
                                     input_type=h.HelicsDataType.VECTOR),
-            SubscriptionDescription(esdl_type="ElectricityNetwork", 
-                                    input_name="congestion_flag", 
-                                    input_unit="", 
-                                    input_type=h.HelicsDataType.BOOLEAN),
-            SubscriptionDescription(esdl_type="ElectricityNetwork", 
-                                    input_name="mol_update", 
-                                    input_unit="", 
-                                    input_type=h.HelicsDataType.STRING),
         ]
         afrr_economic_dispatch_outputs = [
         
