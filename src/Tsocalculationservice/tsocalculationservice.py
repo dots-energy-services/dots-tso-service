@@ -40,7 +40,7 @@ class Tsocalculationservice(TsocalculationserviceBase):
                                energy_system : EnergySystem):
         
         tso = self.tso
-        t = time_step_number.current_time_step_number
+        t = time_step_number.current_time_step_number - 1
 
         # Get data from BSP
         self.available_up = get_single_param_with_name(param_dict,"e_up")
