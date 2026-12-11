@@ -70,6 +70,7 @@ class TSO:
 
     def economic_dispatch(self,t):
         """Build and solve the economic_dispatch optimization model."""
+        print('-----------t in TSO economic dispatch: ', t, self.x_up_ls_MW)
         m = pyo.ConcreteModel()
 
         m.N = pyo.Set(initialize=self.N)

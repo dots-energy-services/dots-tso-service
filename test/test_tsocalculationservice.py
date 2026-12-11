@@ -30,19 +30,14 @@ class Test(unittest.TestCase):
         mol_update =json.dumps({'volume': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 
                                     'price': [25,30,20,40,35,5,10,15,-5,-10], 
                                     'node': [12,42,145,146,147,18,15,179,41,183]})
-        flex_params = {'e_up': np.random.randint(0, 276, size=96), 'e_dn': np.random.randint(-276, 0, size=96), 'mol_update': mol_update, 'congestion_flag': False}
-        print('--------flex_params: ',flex_params)
-        result_step = service.afrr_economic_dispatch(flex_params, 
-                                                  datetime(2024,1,1),
-                                                  TimeStepInformation(1,96), 
-                                                  "test-id",None)
-
-        print('--------MOL_step: ',result_step)
-
+        
         # Implement 
         # self.assertDictEqual(result, result_step) 
         dict_result = {}
         for i in range(3):
+            flex_params = {'e_up': np.random.randint(0, 276, size=i+1), 'e_dn': np.random.randint(-276, 0, size=i+1), 'mol_update': mol_update, 'congestion_flag': False}
+            print('----e_up in test: ', flex_params['e_up'])
+            print('----e_dn in test: ', flex_params['e_dn'])
             dict_MOL_step_new = service.afrr_economic_dispatch(flex_params, 
                                                                datetime(2024,1,1),
                                                                TimeStepInformation(i,96),

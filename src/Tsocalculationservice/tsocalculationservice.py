@@ -47,6 +47,8 @@ class Tsocalculationservice(TsocalculationserviceBase):
         self.available_down = get_single_param_with_name(param_dict,"e_dn")
         self.available_up_mw = [x*4/1000 for x in self.available_up]
         self.available_down_mw = [x*4/1000 for x in self.available_down]
+
+        print('----t, self.available_up, self.available_up_mw: ',t, self.available_up, self.available_up_mw)
         # get data from DSO
         # self.mol_update = get_single_param_with_name(param_dict, "mol_update")
         # self.new_price = get_single_param_with_name(param_dict, "new_price")
