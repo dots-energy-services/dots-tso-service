@@ -8,6 +8,8 @@ from Tsocalculationservice.tsocalculationservice import Tsocalculationservice
 from dots_infrastructure.DataClasses import TimeStepInformation, SimulaitonDataPoint
 import numpy as np
 import json
+from unittest.mock import Mock
+from unittest.mock import patch
 
 BROKER_TEST_PORT = 23404
 START_DATE_TIME = datetime(2024, 1, 1, 0, 0, 0)
@@ -26,6 +28,7 @@ class Test(unittest.TestCase):
 
     def test_example(self):
         service = Tsocalculationservice()
+        service.influx_connector = Mock(spec=service.influx_connector)
         service.init_calculation_service(self.energy_system)
         mol_update =json.dumps({'volume': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 
                                     'price': [25,30,20,40,35,5,10,15,-5,-10], 
@@ -33,18 +36,21 @@ class Test(unittest.TestCase):
         
         # Implement 
         # self.assertDictEqual(result, result_step) 
-        dict_result = {}
-        for i in range(3):
-            flex_params = {'e_up': np.random.randint(0, 276, size=i+1), 'e_dn': np.random.randint(-276, 0, size=i+1), 'mol_update': mol_update, 'congestion_flag': False}
-            print('----e_up in test: ', flex_params['e_up'])
-            print('----e_dn in test: ', flex_params['e_dn'])
-            dict_MOL_step_new = service.afrr_economic_dispatch(flex_params, 
-                                                               datetime(2024,1,1),
-                                                               TimeStepInformation(i,96),
-                                                               "test-id",None)
-            dict_result[i] = dict_MOL_step_new
+        with patch.object(service.influx_connector, "set_time_step_data_point") as write_point:
+            dict_result = {}
+            for i in range(3):
+                flex_params = {'e_up': np.random.randint(0, 276, size=i+1), 'e_dn': np.random.randint(-276, 0, size=i+1), 'mol_update': mol_update, 'congestion_flag': False}
+                print('----e_up in test: ', flex_params['e_up'])
+                print('----e_dn in test: ', flex_params['e_dn'])
+                dict_MOL_step_new = service.afrr_economic_dispatch(flex_params, 
+                                                                datetime(2024,1,1),
+                                                                TimeStepInformation(i,96),
+                                                                "test-id",None)
+                dict_result[i] = dict_MOL_step_new
 
-            print('--------dict_result i: ',i, dict_MOL_step_new)
+                print('--------dict_result i: ',i, dict_MOL_step_new)
+            write_point.assert_called_with(
+                TEST_ID, "total_cost", datetime(2024, 1, 1), dict_MOL_step_new["total_dispatch_cost"]) #loading_dual
 
 if __name__ == '__main__':
     unittest.main()
