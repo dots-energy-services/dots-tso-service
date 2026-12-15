@@ -64,8 +64,8 @@ class Tsocalculationservice(TsocalculationserviceBase):
         }
         
         print('--------TSO afrr_economic_dispatch: ',t, result)
-        self.influx_connector.set_time_step_data_point(esdl_id, "available_up_mw", simulation_time, self.available_up_mw[0])
-        self.influx_connector.set_time_step_data_point(esdl_id, "available_dn_mw", simulation_time, self.available_down_mw[0])
+        self.influx_connector.set_time_step_data_point(esdl_id, "available_up_mw", simulation_time, self.available_up_mw[-1])
+        self.influx_connector.set_time_step_data_point(esdl_id, "available_dn_mw", simulation_time, self.available_down_mw[-1])
         self.influx_connector.set_time_step_data_point(esdl_id, "reserve_up", simulation_time, result["reserve_up"])
         self.influx_connector.set_time_step_data_point(esdl_id, "reserve_dn", simulation_time, result["reserve_down"])
         for j,val in enumerate(mol['node']):
