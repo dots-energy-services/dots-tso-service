@@ -30,7 +30,6 @@ class Tsocalculationservice(TsocalculationserviceBase):
 
         self.tso = TSO()
         date = f'2023/05/01'
-        self.nEV_group = 2
 
     def afrr_economic_dispatch(self, param_dict : dict, 
                                simulation_time : datetime, 
@@ -47,8 +46,8 @@ class Tsocalculationservice(TsocalculationserviceBase):
         # Get data from BSP
         self.available_up = get_single_param_with_name(param_dict,"e_up")
         self.available_down = get_single_param_with_name(param_dict,"e_dn")
-        self.available_up_mw = [x*4/1000*self.nEV_group for x in self.available_up]
-        self.available_down_mw = [x*4/1000*self.nEV_group for x in self.available_down]
+        self.available_up_mw = [x*4/1000 for x in self.available_up]
+        self.available_down_mw = [x*4/1000 for x in self.available_down]
 
         print('----t, self.available_up, self.available_up_mw: ',t, self.available_up, self.available_up_mw)
         # get data from DSO
