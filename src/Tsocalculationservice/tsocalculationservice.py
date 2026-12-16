@@ -18,20 +18,19 @@ class Tsocalculationservice(TsocalculationserviceBase):
 
     def init_calculation_service(self, energy_system: esdl.EnergySystem):
         LOGGER.info("init calculation service")
-        self.available_up = np.random.randint(0, 276, size=96)
-        self.available_down = np.random.randint(-276, 0, size=96)
-        
-        self.congestion_flag = False
-        self.mol_update = json.dumps({'volume': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 
-                           'price': [25,30,20,40,35,5,10,15,-5,-10],
-                           'node': [12,42,145,146,147,18,15,179,41,183]})
+        # self.available_up = np.random.randint(0, 276, size=96)
+        # self.available_down = np.random.randint(-276, 0, size=96)
+        # self.congestion_flag = False
+        # self.mol_update = json.dumps({'volume': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 
+        #                    'price': [25,30,20,40,35,5,10,15,-5,-10],
+        #                    'node': [12,42,145,146,147,18,15,179,41,183]})
 
         for esdl_id in self.simulator_configuration.esdl_ids:
             LOGGER.info(f"Example of iterating over esdl ids: {esdl_id}")
 
         self.tso = TSO()
         date = f'2023/05/01'
-        self.tso.init_data(date)
+        self.nEV_group = 2
 
     def afrr_economic_dispatch(self, param_dict : dict, 
                                simulation_time : datetime, 
@@ -40,13 +39,16 @@ class Tsocalculationservice(TsocalculationserviceBase):
                                energy_system : EnergySystem):
         
         tso = self.tso
+        day_first = simulation_time
+        print('---------day selected in TSO: ', day_first)
+        self.tso.init_data(day_first)
         t = time_step_number.current_time_step_number - 1
 
         # Get data from BSP
         self.available_up = get_single_param_with_name(param_dict,"e_up")
         self.available_down = get_single_param_with_name(param_dict,"e_dn")
-        self.available_up_mw = [x*4/1000 for x in self.available_up]
-        self.available_down_mw = [x*4/1000 for x in self.available_down]
+        self.available_up_mw = [x*4/1000*self.nEV_group for x in self.available_up]
+        self.available_down_mw = [x*4/1000*self.nEV_group for x in self.available_down]
 
         print('----t, self.available_up, self.available_up_mw: ',t, self.available_up, self.available_up_mw)
         # get data from DSO

@@ -15,13 +15,13 @@ class TSO:
         self.T_range = np.array([t for t in range(0, T_max)])
         self.flexibility_upward = pd.DataFrame({'id':[0,1,2,3,4],
                                         'name':['PV_house_G1','PV_house_G2','PV_house_G3','PV_house_G4','PV_house_G5'],
-                                        'node':[12,42,145,146,147], 
+                                        'node':[103,111,145,146,147], #12,42,145,146,147], 
                                         'type':['upward','upward','upward','upward','upward'],
                                         'gen_cost':[25,30,20,40,35]})
 
         self.flexibility_downward = pd.DataFrame({'id':[0,1,2,3,4],
                                             'name':['Bat_house_G1','Bat_house_G2','Bat_house_G3','Bat_house_G4','Bat_house_G5'],
-                                            'node':[18,15,179,41,183], 
+                                            'node':[18,15,179,41,142], #18,15,179,41,183], 
                                         'type':['downward','downward','downward','downward','downward'],
                                         'gen_cost':[5,10,15,-5,-10]})
         
