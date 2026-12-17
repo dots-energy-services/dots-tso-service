@@ -38,7 +38,8 @@ class Tsocalculationservice(TsocalculationserviceBase):
                                energy_system : EnergySystem):
         
         tso = self.tso
-        day_first = simulation_time
+        day_first = simulation_time.strftime("%Y/%m/%d")
+
         print('---------day selected in TSO: ', day_first)
         self.tso.init_data(day_first)
         t = time_step_number.current_time_step_number - 1
